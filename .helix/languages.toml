@@ -1,0 +1,7 @@
+[[ language ]]
+name = "typst"
+soft-wrap.enable = true
+
+[language-server.tinymist.config]
+typstExtraArgs = ["expose/expose.typ"]
+
