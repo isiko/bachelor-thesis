@@ -3,5 +3,6 @@ name = "typst"
 soft-wrap.enable = true
 
 [language-server.tinymist.config]
-typstExtraArgs = ["expose/expose.typ"]
-
+typstExtraArgs = ["expose.typ"]
+exportPdf = "onType"
+outputPath = "$root/preview/$dir/$name"
