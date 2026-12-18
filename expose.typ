@@ -1,3 +1,5 @@
+#let git-revision = sys.inputs.at("git-revision", default: "Unknown")
+
 = Anbindung von Firewalls mittels EVPN
 // - Firewalls definieren
 Durch die voranschreitende Verbreitung des globalen Internets im Alltag der modernen Gesellschaft steigt auch das Interesse von Unbefugten, Zugang zu privaten Netzen zu bekommen.
@@ -20,4 +22,27 @@ Nun soll evaluiert werden, wie diese Technik genutzt werden kann, um Firewalls a
 
 Nicht Teil der Bachelorarbeit ist die konkrete Konfiguration der Firewall-Regeln und die Konfiguration des EVPN-Fabrics. Auch die Konfiguration des EVPN-Fabrics sollte sich weitestmöglich auf die Verbindung zwischen Firewall und Fabric beschränken
 
-#bibliography("../BA.bib")
+#bibliography("BA.bib")
+
+#pagebreak()
+
+#import "@preview/tiaoma:0.4.0"
+
+#let qr-display = (href, description) => grid(
+  columns: (64pt, auto),
+  column-gutter: 1.5em,
+  align: (center + horizon, left + horizon),
+  [
+    #tiaoma.barcode(href, "QRCode", options: (
+      scale: 1.5,
+    ))
+  ],
+  [
+    *#description*
+    #v(0.15em)
+    #link(href)[#text[#href]]
+  ],
+)
+
+#qr-display("https://github.com/isiko/bachelor-thesis", "Typst Code")
+Buildt on #datetime.today().display() (Revision #git-revision), without AI
